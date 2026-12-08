@@ -28,10 +28,10 @@ def main():
             if event.type == pygame.QUIT:
                 run = False
 
-            """if event.type == pygame.MOUSEBUTTONDOWN:
+            if event.type == pygame.MOUSEBUTTONDOWN:
                 pos = pygame.mouse.get_pos()
                 row, col = get_row_col_from_mouse(pos)
-                print(row, col)"""
+                print(row, col)
 
         board.draw(WIN)
         pygame.display.update()
