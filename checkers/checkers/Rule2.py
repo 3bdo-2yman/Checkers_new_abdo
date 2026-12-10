@@ -119,30 +119,3 @@ class Board(BoardSetup):
         if len(self.get_moves(current_turn)) == 0:
             return opponent(current_turn)
         return None
-
-    def evaluate(self):
-        score = 0
-        for row in range(BOARD_SIZE):
-            for col in range(BOARD_SIZE):
-                piece = self.grid[row][col]
-                if piece is None:
-                    continue
-
-                value = 100
-                if piece.king:
-                    value += 75
-                else:
-                    if piece.color == BLACK:
-                        advance = row
-                    else:
-                        advance = BOARD_SIZE - 1 - row
-                    value += advance * 3
-
-                if 2 <= col <= 5:
-                    value += 2
-
-                if piece.color == BLACK:
-                    score += value
-                else:
-                    score -= value
-        return score
