@@ -1,33 +1,32 @@
-black_man = 1
-black_king = 2
-red_man = -1
-red_king = -2
+from Rule1 import BLACK, RED
+
 def evaluate(board):
     score = 0
     for i in range(8):
         for j in range(8):
-            piece = board[i][j]
-            if piece == 0:
+            piece = board.grid[i][j]
+            if piece is None:
                 continue
-            elif piece == black_man:
+
+            if piece.color == BLACK and not piece.king:
                 score += 10
                 score += i * 1
-            elif piece == black_king:
+                if i == 0:
+                    score += 2
+            elif piece.color == BLACK and piece.king:
                 score += 18
-            elif piece == red_man:
+            elif piece.color == RED and not piece.king:
                 score -= 10
                 score -= (7-i) * 1
-            elif piece == red_king:
+                if i == 7:
+                    score -= 2
+            elif piece.color == RED and piece.king:
                 score -= 18
 
             if 2 <= i <= 5 and 2 <= j <= 5:
-                if piece > 0:
+                if piece.color == BLACK:
                     score += 1
-                elif piece < 0:
+                elif piece.color == RED:
                     score -= 1
 
-            if piece == black_man and i == 0:
-                score += 2
-            elif piece == red_man and i == 7:
-                score -= 2
     return score
